@@ -1,0 +1,67 @@
+/* Tipografía y detalles suaves */
+:root {
+  --brand-primary: #4f46e5; /* Indigo */
+  --brand-accent: #22c55e;  /* Green */
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--brand-primary), #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gradient {
+  background: linear-gradient(180deg, rgba(79,70,229,0.08), rgba(34,197,94,0.06));
+}
+
+/* Blur spots decorativos del header */
+.blur-spot {
+  position: absolute;
+  filter: blur(80px);
+  opacity: 0.5;
+  z-index: 0;
+}
+.blur-1 {
+  width: 220px; height: 220px;
+  top: -40px; right: 10%;
+  background: radial-gradient(closest-side, #8b5cf6, transparent);
+}
+.blur-2 {
+  width: 180px; height: 180px;
+  bottom: -30px; left: 5%;
+  background: radial-gradient(closest-side, #22c55e, transparent);
+}
+
+/* Tarjetas */
+.card {
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 1rem;
+}
+
+/* Nav pills */
+.nav-pills .nav-link {
+  border-radius: 999px;
+}
+.nav-pills .nav-link.active {
+  background-color: var(--brand-primary);
+}
+
+/* Footer */
+footer {
+  background: rgba(0,0,0,0.02);
+}
+
+/* A11y focus */
+:focus-visible {
+  outline: 3px solid rgba(79,70,229,0.35);
+  outline-offset: 2px;
+}
+
+/* Dark mode fine-tuning */
+html[data-bs-theme="dark"] .bg-gradient {
+  background: linear-gradient(180deg, rgba(79,70,229,0.15), rgba(34,197,94,0.12));
+}
+html[data-bs-theme="dark"] footer {
+  background: rgba(255,255,255,0.03);
+}

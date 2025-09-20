@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechSolutions S.A. de C.V.</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* Animación fade-out */
+    .fade-out {
+      opacity: 0;
+      transition: opacity 0.6s ease-out;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Imagen de cabecera -->
+  <div class="position-relative text-white text-center">
+    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1600&auto=format&fit=crop&q=80" 
+         alt="Oficina moderna de tecnología" class="img-fluid w-100" style="object-fit: cover; height: 350px;">
+    <div class="position-absolute top-50 start-50 translate-middle bg-dark bg-opacity-50 p-3 rounded">
+      <h1 class="display-5 fw-bold">TechSolutions S.A. de C.V.</h1>
+      <p class="lead">Innovación y tecnología para tu empresa</p>
+    </div>
+  </div>
+
+  <!-- Contenido principal -->
+  <main class="container py-5">
+    <h2 class="mb-4">Bienvenido</h2>
+    <p>
+      Somos una empresa dedicada a ofrecer soluciones tecnológicas innovadoras para pequeñas y medianas empresas. 
+      Nuestro objetivo es ayudarte a digitalizar tus procesos, mejorar tu productividad y facilitar la toma de decisiones con herramientas modernas.
+    </p>
+
+    <p>
+      En TechSolutions ofrecemos:
+    </p>
+    <ul>
+      <li>Desarrollo de software a medida.</li>
+      <li>Aplicaciones móviles multiplataforma.</li>
+      <li>Consultoría en transformación digital.</li>
+      <li>Soporte técnico y capacitación.</li>
+    </ul>
+
+    <!-- Imagen adicional de servicios -->
+    <div class="text-center my-4">
+      <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1000&auto=format&fit=crop&q=80" 
+           alt="Presentación de servicios en una reunión" class="img-fluid rounded shadow-sm">
+    </div>
+
+    <p>
+      Explora nuestros servicios y descubre cómo podemos ayudarte a crecer en la era digital .
+    </p>
+  </main>
+
+  <!-- Banner de cookies / aviso corto -->
+  <div id="cookieBanner" class="position-fixed bottom-0 start-0 w-100 bg-light border-top shadow-sm p-3 d-flex justify-content-between align-items-center" style="z-index:1050;">
+    <div>
+      Al estar visitando este sitio, aceptas el aviso de privacidad.
+      <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Ver detalles</a>.
+    </div>
+    <button id="acceptCookies" class="btn btn-primary btn-sm">Aceptar</button>
+  </div>
+
+  <!-- Modal Aviso de Privacidad -->
+  <div class="modal fade" id="privacyModal" tabindex="-1" aria-labelledby="privacyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="privacyModalLabel">Aviso de Privacidad</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <h6>1. Responsable y Domicilio</h6>
+          <p>Nombre de la empresa: <strong>TechSolutions S.A. de C.V.</strong><br>
+          Domicilio: Calle Innovación 123, Colonia Centro, Ciudad Tech, Estado, C.P. 45678</p>
+
+          <h6>2. Datos Recopilados</h6>
+          <p>Recopilamos: nombre, correo electrónico, teléfono, dirección. En caso de datos sensibles, pediremos consentimiento expreso.</p>
+
+          <h6>3. Finalidad</h6>
+          <p>Utilizamos los datos para proveer servicios, mejorar la experiencia del usuario y fines estadísticos.</p>
+
+          <h6>4. Transferencia</h6>
+          <p>No compartimos datos personales salvo obligación legal o con proveedores de servicio esenciales.</p>
+
+          <h6>5. Derechos ARCO</h6>
+          <p>Puedes ejercer tus derechos de Acceso, Rectificación, Cancelación y Oposición escribiendo a 
+          <a href="mailto:privacidad@techsolutions.com">privacidad@techsolutions.com</a>.</p>
+
+          <h6>6. Revocación y Limitación</h6>
+          <p>Puedes revocar tu consentimiento o limitar el uso de tus datos en cualquier momento.</p>
+
+          <h6>7. Cambios</h6>
+          <p>Este aviso puede actualizarse y se notificará en esta misma página.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Script para ocultar banner al aceptar -->
+  <script>
+    const banner = document.getElementById("cookieBanner");
+    const acceptBtn = document.getElementById("acceptCookies");
+
+    acceptBtn.addEventListener("click", () => {
+      banner.classList.add("fade-out");
+      setTimeout(() => {
+        banner.classList.add("d-none");
+      }, 600); // tiempo igual al transition
+      localStorage.setItem("cookiesAccepted", "true");
+    });
+
+    // Verificar si ya aceptó
+    if (localStorage.getItem("cookiesAccepted") === "false") {
+      banner.classList.add("d-none");
+    }
+  </script>
+</body>
+</html>
